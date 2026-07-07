@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appian-plugin key="com.appmarket.smartaudiorecorder" name="Smart Audio Recorder">
+
+  <plugin-info>
+    <description>
+      Automatically records audio when triggered via SAIL parameters.
+      Detects silence and alerts the user with a configurable popup.
+      Works for any recording scenario — hearings, interviews, meetings, calls.
+      No buttons shown — fully controlled from your SAIL interface.
+    </description>
+    <vendor name="NYC DOF" url="https://www.nyc.gov/dof"/>
+    <version>1.0.0</version>
+    <application-version min="23.1"/>
+  </plugin-info>
+
+  <sail-component
+    key="smartAudioRecorder"
+    name="Smart Audio Recorder"
+    i18n-name-key="name"
+    i18n-description-key="description">
+
+    <!-- Control -->
+    <parameter key="autoStart"          type="Boolean"             required="false" i18n-name-key="parameter.autoStart.name"          i18n-description-key="parameter.autoStart.description"/>
+    <parameter key="autoStop"           type="Boolean"             required="false" i18n-name-key="parameter.autoStop.name"           i18n-description-key="parameter.autoStop.description"/>
+
+    <!-- Storage -->
+    <parameter key="connectedSystem"    type="ConnectedSystemField" required="true"  i18n-name-key="parameter.connectedSystem.name"    i18n-description-key="parameter.connectedSystem.description"/>
+    <parameter key="filename"           type="Text"                required="true"  i18n-name-key="parameter.filename.name"           i18n-description-key="parameter.filename.description"/>
+    <parameter key="filetype"           type="Text"                required="false" i18n-name-key="parameter.filetype.name"           i18n-description-key="parameter.filetype.description"/>
+
+    <!-- Silence detection -->
+    <parameter key="silenceThreshold"   type="Number"              required="false" i18n-name-key="parameter.silenceThreshold.name"   i18n-description-key="parameter.silenceThreshold.description"/>
+    <parameter key="silenceTitle"       type="Text"                required="false" i18n-name-key="parameter.silenceTitle.name"       i18n-description-key="parameter.silenceTitle.description"/>
+    <parameter key="silenceMessage"     type="Text"                required="false" i18n-name-key="parameter.silenceMessage.name"     i18n-description-key="parameter.silenceMessage.description"/>
+
+    <!-- Callbacks -->
+    <parameter key="onSave"             type="SaveInto"            required="false" i18n-name-key="parameter.onSave.name"             i18n-description-key="parameter.onSave.description"/>
+    <parameter key="onStart"            type="SaveInto"            required="false" i18n-name-key="parameter.onStart.name"            i18n-description-key="parameter.onStart.description"/>
+    <parameter key="onStop"             type="SaveInto"            required="false" i18n-name-key="parameter.onStop.name"             i18n-description-key="parameter.onStop.description"/>
+    <parameter key="onSilenceDetected"  type="SaveInto"            required="false" i18n-name-key="parameter.onSilenceDetected.name"  i18n-description-key="parameter.onSilenceDetected.description"/>
+
+    <resources>
+      <resource type="html">index.html</resource>
+    </resources>
+
+  </sail-component>
+
+</appian-plugin>
